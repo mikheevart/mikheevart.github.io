@@ -70,22 +70,25 @@ function renderProjects(filter = 'all') {
   grid.innerHTML = '';
   projects
     .filter(p => filter === 'all' || p.category === filter)
-    .forEach(p => {
+    .forEach((p, index) => {
       const tagsHtml = p.tags.map(t => `<span class="tag">${t}</span>`).join('');
-      grid.innerHTML += `
-        <article class="project-card">
-          <div>
-            <div class="project-title">${p.name}</div>
-            <p class="project-desc">${p.desc}</p>
-          </div>
-          <div class="project-footer">
-            <div class="tags">${tagsHtml}</div>
-            <a href="${BASE}${p.name}" target="_blank" class="project-link">Код →</a>
-          </div>
-        </article>
+      const card = document.createElement('article');
+      card.className = 'project-card animate-in';
+      card.style.animationDelay = `${index * 45}ms`;
+      card.innerHTML = `
+        <div>
+          <div class="project-title">${p.name}</div>
+          <p class="project-desc">${p.desc}</p>
+        </div>
+        <div class="project-footer">
+          <div class="tags">${tagsHtml}</div>
+          <a href="${BASE}/mikheevart/${p.name}" target="_blank" class="project-link">Код →</a>
+        </div>
       `;
+      grid.appendChild(card);
     });
 }
+
 
 buttons.forEach(btn => {
   btn.addEventListener('click', () => {
